@@ -1,0 +1,16 @@
+/* Styles simples et lisibles : une seule feuille, sans framework. */
+:root { --fond:#0f172a; --carte:#1e293b; --texte:#e2e8f0; --accent:#38bdf8; --danger:#f87171; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--fond); color:var(--texte); }
+header { padding:28px; text-align:center; background:linear-gradient(120deg,#0ea5e9,#6366f1); }
+header h1 { margin:0; font-size:2rem; }
+main { max-width:1000px; margin:24px auto; padding:0 16px; display:grid; gap:20px; }
+.card { background:var(--carte); padding:20px; border-radius:12px; box-shadow:0 8px 24px #0004; }
+form { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); align-items:end; }
+label { display:grid; gap:4px; font-size:.9rem; }
+input { padding:10px; border-radius:8px; border:1px solid #475569; background:#0b1220; color:var(--texte); }
+button { padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:#082f49; font-weight:bold; cursor:pointer; }
+button.supprimer { background:var(--danger); color:#450a0a; }
+table { width:100%; border-collapse:collapse; }
+th,td { padding:10px; text-align:left; border-bottom:1px solid #334155; font-size:.9rem; }
+.message { min-height:1.2em; color:#fbbf24; }
