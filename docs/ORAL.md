@@ -1,19 +1,19 @@
-# Script oral — Projet 43 : Gestion de factures (5 à 7 minutes)
+# Questions d'oral — Facturation (C# / .NET 8)
 
-## 1. Introduction (30 s)
-« Je vous présente le projet 43, Gestion de factures. Il s'inspire de invoiceninja/invoiceninja, mais j'ai écrit le code moi-même avec une architecture simple : Express, un fichier JSON et un frontend en JavaScript natif. »
+1. Pourquoi utiliser un fichier JSON plutôt qu'une base de données ici ?
+2. Quelle différence entre `GET` et `POST` ? Donne un exemple de ce projet.
+3. Que signifie le code `201` ? Et `404` ?
+4. Comment l'identifiant suivant est-il calculé ?
+5. À quoi sert l'en-tête `Access-Control-Allow-Origin` ?
+6. Que se passe-t-il si `data/items.json` est supprimé ?
+7. Comment transformer ce projet en application avec base réelle ?
+8. Quel est l'intérêt du script `status.ps1` ?
+9. Cite un avantage et un inconvénient de C# / .NET 8 pour une API REST.
+10. Explique la différence entre sérialisation et désérialisation.
 
-## 2. Architecture (1 min 30)
-« Tout part de `server.js` : il charge les variables d'environnement avec dotenv, vérifie que `data/items.json` existe, le remplit avec 5 exemples si c'est le premier lancement, puis il écoute sur le port 6043. `app.js` ajoute cors, `express.json()`, les fichiers statiques de `public`, la route de santé `/api/sante` et le routeur `/api/facturation`. »
-
-## 3. Le CRUD (2 min)
-« Le routeur envoie GET vers `lister`, POST vers `creer`, PUT vers `modifier` et DELETE vers `supprimer`. `lister` lit le JSON, filtre avec `?q=` et trie. `creer` valide les champs `titre`, `montant`, `categorie`, `date`, génère un identifiant de 24 caractères avec `randomBytes(12)` et renvoie 201. `modifier` cherche l'index par `_id`, renvoie 404 si absent. `supprimer` retire l'élément et renvoie 204. Les erreurs passent toutes par `errorMiddleware`. »
-
-## 4. Le stockage (1 min)
-« `db.js` contient seulement `ensureData`, `readItems` et `writeItems`. `ensureData` crée le dossier `data` et le fichier vide. `readItems` fait `JSON.parse` ; `writeItems` fait `JSON.stringify`. Pas de MongoDB : zéro installation et données visibles dans l'éditeur. »
-
-## 5. Le frontend (1 min)
-« `public/app.js` garde l'URL de l'API dans une constante `API`. `charger()` fait un fetch, transforme la réponse en JSON et construit le tableau. Le formulaire envoie un POST avec `Content-Type: application/json`. La recherche écoute l'événement `input` pour filtrer en direct. »
-
-## 6. Conclusion (30 s)
-« Ce projet est reproductible : pour le suivant, je change le nom, les champs du modèle et les données de seed, mais la structure reste la même. C'est pour ça que j'ai pu enchaîner les 50 projets de la série. »
+## Réponses courtes
+- JSON : zéro installation, lisible, suffisant pour un projet pédagogique.
+- 201 : ressource créée. 404 : ressource introuvable.
+- CORS : autorise un navigateur sur un autre domaine/port à appeler l'API.
+- Identifiant : maximum courant + 1.
+- Sérialisation : objet → JSON ; désérialisation : JSON → objet.

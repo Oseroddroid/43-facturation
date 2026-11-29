@@ -1,42 +1,35 @@
-# Fiches de révision — Projet 43 : Gestion de factures
+# Fiches de révision — Facturation (C# / .NET 8)
 
-## Fiche 1 — Architecture
+## Fiche 1 — Le langage en 10 lignes
+- C# / .NET 8 : orienté objet, framework ASP.NET Core intégré au SDK.
+- Fichier unique à lire : `Program.cs`.
+- Port d'écoute : `6043`.
+- Persistance : `data/items.json`.
 
-```mermaid
-flowchart LR
-  N[Navigateur] -->|fetch JSON| E[Express port 6043]
-  E --> R[itemRoutes.js]
-  R --> C[itemController.js]
-  C --> D[(data/items.json)]
-```
+## Fiche 2 — Les verbes HTTP
+| Verbe | URL | Rôle |
+| --- | --- | --- |
+| GET | `/api/sante` | Vérifier que le serveur répond |
+| GET | `/api/items` | Lister les éléments |
+| POST | `/api/items` | Créer un élément |
+| DELETE | `/api/items/{id}` | Supprimer un élément |
 
-## Fiche 2 — Vocabulaire
+## Fiche 3 — Codes de retour
+- `200 OK` : lecture réussie.
+- `201 Created` : élément ajouté.
+- `400 Bad Request` : corps JSON invalide.
+- `404 Not Found` : identifiant inconnu.
 
-| Terme | Définition courte |
-|---|---|
-| Middleware | Fonction qui traite la requête avant le contrôleur (cors, express.json, erreurs). |
-| Contrôleur | Fonction qui applique la logique métier et renvoie une réponse. |
-| Route | Association URL + méthode HTTP + contrôleur. |
-| Seed | Jeu de données de démonstration créé au premier lancement. |
-| CRUD | Create, Read, Update, Delete : les 4 opérations de base. |
+## Fiche 4 — Stockage
+Le fichier `data/items.json` est créé automatiquement. Le supprimer remet
+l'application à zéro avec son jeu de démonstration.
 
-## Fiche 3 — Les 4 routes
+## Fiche 5 — Erreurs fréquentes
+1. « runtime introuvable » → lance la commande indiquée par `start.ps1`.
+2. « port déjà utilisé » → ferme l'autre serveur ou change `6043`.
+3. « JSON invalide » → le corps POST doit être du JSON et l'en-tête
+   `Content-Type: application/json` doit être présent.
 
-| Méthode | URL | Rôle | Réponse |
-|---|---|---|---|
-| GET | `/api/facturation` | Lister / rechercher | 200 + JSON |
-| POST | `/api/facturation` | Créer | 201 + JSON |
-| PUT | `/api/facturation/:id` | Modifier | 200 + JSON |
-| DELETE | `/api/facturation/:id` | Supprimer | 204 |
-
-## Fiche 4 — Champs
-
-`titre`, `montant`, `categorie`, `date`
-
-## Fiche 5 — Erreurs
-
-| Code | Signification |
-|---|---|
-| 400 | Champ manquant ou invalide (`ValidationError`). |
-| 404 | Identifiant introuvable. |
-| 500 | Erreur serveur inattendue (affichée dans la console). |
+## Fiche 6 — Vocabulaire à connaître
+API REST, endpoint, verbe HTTP, statut, CORS, persistance, sérialisation,
+désérialisation, identifiant auto-incrémenté, serveur intégré.

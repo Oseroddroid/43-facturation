@@ -1,57 +1,35 @@
-# Reconstruction à trous — Projet 43 : Gestion de factures
+# Reconstruction pas à pas — Facturation (C# / .NET 8)
 
-Recopie ce fichier, puis remplace les `______` sans regarder le code.
+L'objectif est de réécrire le projet **sans copier le fichier source**, uniquement
+à partir de cette fiche. Travaille dans un dossier vide.
 
-## Exercice 1 — server.js
+## Étape 1 — Le squelette
+Crée les dossiers `data` et `docs`, puis un fichier `Program.cs` vide.
 
-```js
-import dotenv from 'dotenv';
-import { app } from './src/app.js';
-import { ______, ______ } from './src/config/db.js';
-import { seed } from './src/utils/seed.js';
+## Étape 2 — Le modèle de données
+Écris la structure d'un élément avec : identifiant entier, titre texte,
+et les champs propres au projet (identifiant, client, montant, date).
 
-dotenv.config();
-______();
-if (______().length === 0) seed();
-const PORT = Number(process.env.PORT) || 6043;
-app.listen(PORT, () => console.log('Gestion de factures prêt sur ' + PORT));
-```
+## Étape 3 — La persistance
+Écris deux fonctions : une qui lit `data/items.json`, une qui l'écrit.
+Prévois le cas où le fichier n'existe pas encore.
 
-## Exercice 2 — readItems / writeItems
+## Étape 4 — Le serveur
+Ouvre un serveur HTTP sur `127.0.0.1:6043`. Affiche l'URL dans la console.
 
-```js
-export function readItems() {
-  ______();
-  return ______(fs.readFileSync(FICHIER, 'utf8'));
-}
-export function writeItems(items) {
-  ______();
-  fs.writeFileSync(FICHIER, ______(items, null, 2), 'utf8');
-}
-```
+## Étape 5 — Les routes
+Ajoute `/api/sante`, puis `GET /api/items`, `POST /api/items` et
+`DELETE /api/items/{id}`, dans cet ordre.
 
-## Exercice 3 — les routes
+## Étape 6 — Les en-têtes
+Ajoute `Access-Control-Allow-Origin: *` et le type MIME `application/json`.
 
-```js
-itemRoutes.______('/', wrap(controller.lister));
-itemRoutes.______('/', wrap(controller.creer));
-itemRoutes.______('/:id', wrap(controller.modifier));
-itemRoutes.______('/:id', wrap(controller.supprimer));
-```
+## Étape 7 — Les scripts
+Écris `start.ps1` (vérification du runtime + lancement) et `status.ps1` (test HTTP).
 
-## Exercice 4 — validation
+## Étape 8 — Vérification
+Lance `.\start.ps1` puis `.\status.ps1`. Tu dois voir le nom du projet,
+la langue et un compteur d'éléments.
 
-```js
-for (const cle of ['titre', 'montant', 'categorie', 'date']) {
-  if (!body[cle]) throw new ______('Le champ ' + cle + ' est obligatoire.');
-}
-```
-
-## Exercice 5 — frontend
-
-```js
-const reponse = await ______(API);
-const donnees = await ______();
-```
-
-Corrigé : `docs/CORRIGE.md`.
+## Barème rapide
+Modèle 4 pts · persistance 6 pts · routes 12 pts · CORS 4 pts · scripts 4 pts · docs 10 pts = **40 pts**.

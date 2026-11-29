@@ -1,9 +1,10 @@
 # Fichiers générés — jamais poussés sur GitHub
 node_modules/
-dist/
-.next/
+vendor/
+bin/
+obj/
+out/
+data/items.json
 .env
 *.log
-data/items.json
 .DS_Store
-

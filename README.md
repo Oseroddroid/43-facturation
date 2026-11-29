@@ -1,45 +1,30 @@
-# Gestion de factures — Projet 43
+# 43 — Facturation
 
-Application complète écrite en français, inspirée du dépôt [invoiceninja/invoiceninja](https://github.com/invoiceninja/invoiceninja) mais avec un code original.
+Projet pédagogique n°43 réalisé en **C# / .NET 8**.
 
 ## Démarrage
-
 ```powershell
-cd "C:\Users\hp Zbook 15 G5\Documents\99projet\43-facturation"
-node server.js
+.\start.ps1
+.\status.ps1
 ```
 
-Ouvre `http://localhost:6043`. Les données sont créées automatiquement dans `data/items.json` avec 5 exemples.
+Si le runtime est absent, `start.ps1` affiche la commande d'installation.
+Le projet utilise le SDK .NET 8. `dotnet run` compile et lance le serveur.
 
-## Structure
-
-```text
-43-facturation/
-├── README.md
-├── start.ps1 / status.ps1
-├── server.js
-├── src/
-│   ├── app.js
-│   ├── config/db.js
-│   ├── models/Item.js
-│   ├── controllers/itemController.js
-│   ├── routes/itemRoutes.js
-│   ├── middleware/errorMiddleware.js
-│   └── utils/seed.js
-├── public/ (index.html, style.css, app.js)
-└── docs/ (GUIDE, FICHES, RECONSTRUCTION, EXAMEN, CORRIGE, ORAL)
-```
-
-## API
-
-| Méthode | URL | Action |
-|---|---|---|
-| GET | `/api/facturation` | Lister (et `?q=` pour chercher) |
-| POST | `/api/facturation` | Créer |
-| PUT | `/api/facturation/:id` | Modifier |
-| DELETE | `/api/facturation/:id` | Supprimer |
-| GET | `/api/sante` | Vérification |
+## Routes
+| Méthode | URL | Rôle |
+| --- | --- | --- |
+| GET | `/api/sante` | État du service |
+| GET | `/api/items` | Liste des éléments |
+| POST | `/api/items` | Ajout d'un élément |
+| DELETE | `/api/items/{id}` | Suppression |
 
 ## Documentation
+- `docs/GUIDE.md` — guide ligne par ligne
+- `docs/FICHES.md` — fiches de révision
+- `docs/RECONSTRUCTION.md` — reconstruction pas à pas
+- `docs/EXAMEN.md` — examen noté /40
+- `docs/CORRIGE.md` — corrigé détaillé
+- `docs/ORAL.md` — questions d'oral
 
-Commence par `docs/FICHES.md`, puis `docs/GUIDE.md`. Passe `docs/EXAMEN.md` (noté /40) avant d'ouvrir `docs/CORRIGE.md`.
+Code original commenté en français. Aucune copie d'un dépôt externe.

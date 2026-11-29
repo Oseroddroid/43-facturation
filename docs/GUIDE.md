@@ -1,48 +1,50 @@
-# Guide ligne par ligne — Projet 43 : Gestion de factures
+# Guide ligne par ligne — Projet 43 : Facturation (C# / .NET 8)
 
-> Code original écrit pour ce dossier, inspiré du dépôt [invoiceninja/invoiceninja](https://github.com/invoiceninja/invoiceninja).
-> Objectif : refermer ce guide et réécrire le projet, puis l'expliquer à l'oral.
+## 1. Objectif pédagogique
+Construire une petite API REST complète en **C# / .NET 8** : santé du service, lecture,
+ajout et suppression d'éléments. Les données sont stockées dans `data/items.json`.
+Le projet utilise le SDK .NET 8. `dotnet run` compile et lance le serveur.
 
-## 1. Le flux complet
-
-```text
-Navigateur (public/app.js)
-   │  fetch("http://localhost:6043/api/facturation")
-   ▼
-Express (server.js → app.js → itemRoutes.js → itemController.js)
-   ▲                                      │
-   └──────── données/data/items.json ─────┘
+## 2. Arborescence
+```
+43-facturation/
+├─ Program.cs          ← code principal, commenté ligne par ligne
+├─ start.ps1           ← vérifie le runtime puis lance le serveur
+├─ status.ps1          ← teste les deux routes HTTP
+├─ data/items.json     ← données (créées au premier lancement)
+└─ docs/               ← les 6 fiches pédagogiques
 ```
 
-## 2. Les fichiers, dans l'ordre à lire
+## 3. Lecture du code dans l'ordre
+1. **Ligne 1 à 5** — en-tête : on explique le rôle du projet et ses dépendances.
+2. **Déclaration des données** — une classe/enregistrement représente un élément.
+   Chaque champ est commenté : identifiant, titre, date, montant selon le cas.
+3. **Chargement** — si le fichier JSON n'existe pas, on crée un jeu de démonstration.
+   Cela rend le projet exécutable dès le premier lancement, sans base à installer.
+4. **Sauvegarde** — on réécrit tout le fichier avec une indentation lisible.
+5. **Route `/api/sante`** — renvoie `{ success: true, projet, langue }`.
+   C'est le test de démarrage le plus simple.
+6. **Route `/api/items`** — `GET` retourne la liste et le compteur `count` ;
+   `POST` ajoute un élément et lui attribue l'identifiant suivant.
+7. **Route `/api/items/{id}`** — `DELETE` retire l'élément demandé.
+8. **CORS** — les en-têtes `Access-Control-Allow-*` autorisent un front séparé.
+9. **Écoute** — le serveur se lie à `127.0.0.1:6043` et affiche l'URL.
 
-| Fichier | Lignes clés | Explication |
-|---|---|---|
-| `package.json` | scripts | `dev` = `node --watch server.js` : Node relance le serveur à chaque modification. |
-| `.env.example` | `PORT=6043` | Port d'écoute. `dotenv.config()` charge ce fichier dans `process.env`. |
-| `server.js` | `ensureData()` puis `if (readItems().length === 0) seed()` | Le fichier JSON est créé au premier lancement, puis rempli avec 5 exemples. |
-| `src/config/db.js` | `readItems` / `writeItems` | `fs.readFileSync` + `JSON.parse`, puis `JSON.stringify`. Aucune base à installer. |
-| `src/models/Item.js` | `validateItem` | Vérifie que les champs `titre`, `montant`, `categorie`, `date` sont présents. Sinon `ValidationError` (400). |
-| `src/controllers/itemController.js` | `lister / creer / modifier / supprimer` | Toute la logique métier. `randomBytes(12)` produit un id de 24 caractères hex. |
-| `src/routes/itemRoutes.js` | `itemRoutes.get/post/put/delete` | Relie les URLs HTTP aux fonctions du contrôleur. |
-| `src/middleware/errorMiddleware.js` | `res.status(status).json(...)` | Une seule forme de réponse d'erreur pour tout le projet. |
-| `src/utils/seed.js` | `donnees` | 5 éléments de démonstration adaptés au thème. |
-| `public/index.html` | `<form id="form">` | Les champs du formulaire correspondent exactement à `titre`, `montant`, `categorie`, `date`. |
-| `public/app.js` | `charger()` | `fetch` → `json()` → création des lignes du tableau. |
-| `public/style.css` | `:root` | Variables CSS : changer `--accent` recolore toute l'interface. |
-
-## 3. Cmd d'exécution
-
+## 4. Lancement
 ```powershell
-cd "C:\Users\hp Zbook 15 G5\Documents\99projet\43-facturation"
-node server.js
+.\start.ps1
+.\status.ps1
 ```
 
-Ouvre ensuite `http://localhost:6043`.
+## 5. Requêtes de contrôle
+```powershell
+Invoke-RestMethod 'http://127.0.0.1:6043/api/sante'
+Invoke-RestMethod 'http://127.0.0.1:6043/api/items'
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:6043/api/items' -ContentType 'application/json' -Body '{"titre":"Essai"}'
+```
 
-## 4. Ce qu'il faut savoir expliquer
-
-- Pourquoi `express.json()` ? Pour que `req.body` contienne l'objet envoyé par `fetch`.
-- Pourquoi un fichier JSON plutôt qu'une base ? Zéro installation, données lisibles dans VS Code.
-- Pourquoi `status(201)` à la création ? Convention HTTP : ressource créée.
-- Pourquoi `204` à la suppression ? Réponse sans corps.
+## 6. Ce qu'il faut retenir
+- Une API REST est une correspondance entre **verbe HTTP**, **URL** et **fonction**.
+- La persistance minimale peut être un fichier JSON : pas de serveur de base requis.
+- Un identifiant auto-incrémenté évite les doublons.
+- Les en-têtes CORS sont indispensables si un navigateur appelle l'API depuis un autre port.
